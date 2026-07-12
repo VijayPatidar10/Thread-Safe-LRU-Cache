@@ -1,0 +1,10 @@
+# CMake build folder
+build/
+
+# Compiled executables
+*.exe
+*.out
+*.app
+
+# VS Code settings
+.vscode/
