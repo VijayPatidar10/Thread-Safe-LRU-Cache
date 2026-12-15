@@ -1,37 +1,28 @@
-#include "../include/LRUCache.h"
-#include <iostream>
+// Demo: capacity-2 cache showing LRU eviction order.
 
-using namespace std;
+#include "lru/LRUCache.h"
+
+#include <iostream>
+#include <string>
+
+static std::string show(const std::optional<int>& v) {
+    return v ? std::to_string(*v) : "miss";
+}
 
 int main() {
-    cout << "--- Starting LRU Cache Engine (Capacity: 2) ---\n";
-    
-    LRUCache cache(2); // Dabba jisme sirf 2 items aa sakte hain
+    lru::LRUCache<int, int> cache(2);
 
-    cache.put(1, 100); 
-    cout << "Put (1, 100)\n";
-    
-    cache.put(2, 200); 
-    cout << "Put (2, 200)\n";
-    
-    cout << "Get 1: " << cache.get(1) << " (Expected: 100)\n"; 
-    // Key 1 ab sabse TAAZA (MRU) ban gayi hai!
-    
-    cache.put(3, 300); 
-    cout << "Put (3, 300) -> WARNING: Cache Full! Evicting LRU...\n";
-    // Yahan capacity full hai. Key 2 sabse purani hai (LRU), toh wo ukhad jayegi.
-    
-    cout << "Get 2: " << cache.get(2) << " (Expected: -1, because it was evicted)\n";
-    
-    cache.put(4, 400); 
-    cout << "Put (4, 400) -> WARNING: Cache Full! Evicting LRU...\n";
-    // Ab Key 1 ukhad jayegi.
-    
-    cout << "Get 1: " << cache.get(1) << " (Expected: -1)\n";
-    cout << "Get 3: " << cache.get(3) << " (Expected: 300)\n";
-    cout << "Get 4: " << cache.get(4) << " (Expected: 400)\n";
-    
-    cout << "--- Engine Execution Completed! ---\n";
+    cache.put(1, 100);
+    cache.put(2, 200);
+    std::cout << "get(1) = " << show(cache.get(1)) << "   (1 is now most recent)\n";
 
-    return 0;
+    cache.put(3, 300);  // full: evicts 2, the least recently used
+    std::cout << "put(3)   -> evicted 2\n";
+    std::cout << "get(2) = " << show(cache.get(2)) << "\n";
+
+    cache.put(4, 400);  // evicts 1
+    std::cout << "put(4)   -> evicted 1\n";
+    std::cout << "get(1) = " << show(cache.get(1)) << "\n";
+    std::cout << "get(3) = " << show(cache.get(3)) << "\n";
+    std::cout << "get(4) = " << show(cache.get(4)) << "\n";
 }
